@@ -1,0 +1,2487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ============================================================
+     DOCUMENT HEAD
+     Meta, SEO, fonts, and favicon. No external JS/CSS frameworks
+     are used anywhere in this document — only Google Fonts (type
+     assets, not a framework) are loaded from a CDN.
+============================================================= -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Wai Rattan — Forest-Woven Baskets, Handmade by a Sustainable Community</title>
+<meta name="description" content="Wai Rattan is a forest-based artisan community weaving sustainable rattan baskets and organizers by hand. Discover our story, meet our weavers, and shop forest-grown rattan homeware.">
+<meta name="keywords" content="rattan basket, handmade rattan, sustainable rattan, forest craft, Thai rattan artisans, eco basket, Yeti organizer, PromptPay">
+<meta name="author" content="Wai Rattan Forest Community">
+<meta property="og:title" content="Wai Rattan — Forest-Woven, Handmade, Sustainable">
+<meta property="og:description" content="Every basket carries a forest, a family, and a season of rain. Shop handwoven rattan homeware direct from the artisan community that grows it.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2d4a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232d4a3a'/%3E%3Cpath d='M20 55 Q50 20 80 55 Q50 40 20 55Z' fill='%23c89968'/%3E%3C/svg%3E">
+
+<!-- Google Fonts: Fraunces (warm editorial display serif) + Inter (clean utility/body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   A forest-floor palette: deep canopy green, sun-bleached
+   rattan tan, wet bark brown, and a warm paper cream that
+   stands in for the inside of a freshly split cane.
+============================================================= */
+:root{
+  /* --- color tokens --- */
+  --forest-deep:   #16281f;
+  --forest:        #2d4a3a;
+  --forest-soft:   #3d6350;
+  --moss:          #7a8b5c;
+  --rattan:        #c89968;
+  --rattan-light:  #e3c18f;
+  --bark:          #4a3728;
+  --cream:         #f6f1e6;
+  --cream-dark:    #ece2cb;
+  --gold:          #cf9a3f;
+  --ink:           #241f19;
+  --white:         #ffffff;
+
+  /* --- glass tokens --- */
+  --glass-bg:      rgba(246,241,230,0.55);
+  --glass-bg-dark: rgba(22,40,31,0.55);
+  --glass-border:  rgba(255,255,255,0.4);
+  --glass-blur:    18px;
+
+  /* --- elevation --- */
+  --shadow-sm: 0 2px 10px rgba(36,31,25,0.08);
+  --shadow-md: 0 12px 30px rgba(36,31,25,0.12);
+  --shadow-lg: 0 24px 60px rgba(22,40,31,0.22);
+
+  /* --- radii --- */
+  --r-sm: 14px;
+  --r-md: 24px;
+  --r-lg: 36px;
+  --r-pill: 999px;
+
+  /* --- type --- */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* --- motion --- */
+  --ease-out: cubic-bezier(.16,.84,.44,1);
+  --ease-soft: cubic-bezier(.4,0,.2,1);
+  --dur-fast: .25s;
+  --dur-med: .55s;
+  --dur-slow: .9s;
+}
+
+/* ============================================================
+   RESET & BASE
+============================================================= */
+*, *::before, *::after{ box-sizing: border-box; margin:0; padding:0; }
+html{ scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *, *::before, *::after{
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+body{
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img{ max-width: 100%; display: block; }
+a{ color: inherit; text-decoration: none; }
+button{ font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, textarea, select{ font-family: inherit; font-size: 1rem; }
+ul{ list-style: none; }
+h1,h2,h3,h4{ font-family: var(--font-display); font-weight: 600; line-height: 1.1; color: var(--forest-deep); }
+.eyebrow{
+  font-family: var(--font-body);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+
+/* Skip link for keyboard/screen-reader accessibility */
+.skip-link{
+  position: absolute; left: -999px; top: 0;
+  background: var(--forest-deep); color: var(--cream);
+  padding: .8rem 1.4rem; z-index: 999; border-radius: 0 0 var(--r-sm) 0;
+}
+.skip-link:focus{ left: 0; }
+
+/* Visible focus ring everywhere for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+.container{
+  width: min(1180px, 92vw);
+  margin-inline: auto;
+}
+
+section{ position: relative; padding: clamp(4rem, 8vw, 7.5rem) 0; }
+
+/* Reusable "glass" panel used across cards, nav, drawers */
+.glass{
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md);
+}
+
+/* Buttons */
+.btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .95rem 1.8rem;
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  font-size: .95rem;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background var(--dur-fast);
+  white-space: nowrap;
+}
+.btn-primary{
+  background: linear-gradient(135deg, var(--forest) 0%, var(--forest-deep) 100%);
+  color: var(--cream);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover{ transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.btn-gold{
+  background: linear-gradient(135deg, var(--gold), var(--rattan));
+  color: var(--forest-deep);
+  box-shadow: var(--shadow-sm);
+}
+.btn-gold:hover{ transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.btn-ghost{
+  background: transparent;
+  border: 1.5px solid var(--forest);
+  color: var(--forest-deep);
+}
+.btn-ghost:hover{ background: var(--forest); color: var(--cream); }
+.btn:disabled{ opacity: .5; cursor: not-allowed; transform:none !important; }
+.btn-block{ width: 100%; }
+.btn-sm{ padding: .55rem 1.1rem; font-size: .85rem; }
+
+/* Section heading pattern reused throughout */
+.section-head{
+  max-width: 640px;
+  margin-bottom: clamp(2.2rem, 5vw, 3.5rem);
+}
+.section-head h2{ font-size: clamp(2rem, 4.4vw, 3rem); margin-top: .6rem; }
+.section-head p{ margin-top: 1rem; color: var(--bark); font-size: 1.05rem; max-width: 55ch; }
+.section-head.center{ margin-inline: auto; text-align: center; }
+
+/* ============================================================
+   REVEAL-ON-SCROLL UTILITY CLASSES
+   Populated by an IntersectionObserver in the JS layer below.
+   Elements start hidden/offset, then transition to their
+   resting state when the ".in-view" class is toggled on.
+============================================================= */
+[data-reveal]{
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  will-change: opacity, transform;
+}
+[data-reveal].in-view{ opacity: 1; transform: none; }
+[data-reveal="fade"]{ transform: none; }
+[data-reveal="left"]{ transform: translateX(-40px); }
+[data-reveal="left"].in-view{ transform:none; }
+[data-reveal="right"]{ transform: translateX(40px); }
+[data-reveal="right"].in-view{ transform:none; }
+[data-reveal="scale"]{ transform: scale(.92); }
+[data-reveal="scale"].in-view{ transform:none; }
+
+/* Stagger children for grids */
+[data-reveal-group] > *{ transition-delay: calc(var(--stagger, 0) * 90ms); }
+
+/* ============================================================
+   WOVEN DIVIDER — signature decorative motif
+   An SVG "over-under" strand pattern used as a section divider,
+   standing in for the literal weave of a rattan basket rim.
+============================================================= */
+.woven-divider{
+  height: 34px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    115deg,
+    var(--rattan) 0px, var(--rattan) 18px,
+    transparent 18px, transparent 22px,
+    var(--forest-soft) 22px, var(--forest-soft) 40px,
+    transparent 40px, transparent 44px
+  );
+  background-size: 64px 100%;
+  opacity: .5;
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+/* ============================================================
+   HEADER / NAVIGATION
+============================================================= */
+.site-header{
+  position: fixed; inset: 0 0 auto 0; z-index: 500;
+  padding: .9rem 0;
+  transition: padding var(--dur-fast) var(--ease-out), background var(--dur-fast);
+}
+.site-header.scrolled{
+  padding: .55rem 0;
+}
+.site-header .container{
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem;
+  padding: .6rem 1.2rem;
+  border-radius: var(--r-pill);
+}
+.brand{
+  display: flex; align-items: center; gap: .6rem;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.25rem;
+  color: var(--forest-deep);
+}
+.brand-mark{
+  width: 38px; height: 38px; border-radius: 50%;
+  background: conic-gradient(from 200deg, var(--rattan), var(--gold), var(--forest), var(--rattan));
+  display: grid; place-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.brand-mark svg{ width: 22px; height: 22px; }
+
+.nav-links{ display: flex; align-items: center; gap: 1.9rem; }
+.nav-links a{
+  font-size: .92rem; font-weight: 600; color: var(--forest-deep);
+  position: relative; padding: .3rem 0;
+}
+.nav-links a::after{
+  content:""; position: absolute; left:0; right:0; bottom:-2px; height: 2px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.nav-links a:hover::after, .nav-links a:focus-visible::after{ transform: scaleX(1); }
+
+.nav-actions{ display: flex; align-items: center; gap: .7rem; }
+
+.icon-btn{
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(255,255,255,.5);
+  border: 1px solid var(--glass-border);
+  position: relative;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast);
+}
+.icon-btn:hover{ transform: translateY(-2px) scale(1.04); background: rgba(255,255,255,.8); }
+.icon-btn svg{ width: 20px; height: 20px; stroke: var(--forest-deep); }
+
+.cart-badge{
+  position: absolute; top: -4px; right: -4px;
+  background: var(--gold); color: var(--forest-deep);
+  font-size: .68rem; font-weight: 800;
+  min-width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; padding: 0 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-toggle{ display: none; }
+
+/* ============================================================
+   HERO
+============================================================= */
+.hero{
+  min-height: 100svh;
+  display: flex; align-items: center;
+  padding-top: 6rem;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--forest-deep) 0%, var(--forest) 55%, var(--forest-soft) 100%);
+  isolation: isolate;
+}
+/* Layered parallax "canopy" shapes — driven by JS transform on scroll */
+.hero-parallax-layer{
+  position: absolute; inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.hero-leaf{
+  position: absolute;
+  filter: blur(0px);
+  opacity: .85;
+}
+.hero-glow{
+  position: absolute; width: 60vw; height: 60vw; max-width: 800px; max-height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(207,154,63,.28), transparent 65%);
+  top: -10%; right: -10%;
+}
+.hero-grain{
+  position:absolute; inset:0; opacity:.05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero .container{
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center;
+}
+.hero-copy .eyebrow{ color: var(--rattan-light); }
+.hero-copy h1{
+  color: var(--cream);
+  font-size: clamp(2.6rem, 5.6vw, 4.4rem);
+  margin-top: .8rem;
+  letter-spacing: -.01em;
+}
+.hero-copy h1 em{
+  font-style: italic; color: var(--gold);
+}
+.hero-copy p{
+  color: rgba(246,241,230,.82);
+  font-size: 1.15rem;
+  max-width: 46ch;
+  margin-top: 1.4rem;
+}
+.hero-actions{ display: flex; gap: 1rem; margin-top: 2.4rem; flex-wrap: wrap; }
+
+.hero-stats{
+  display: flex; gap: 2.2rem; margin-top: 3rem;
+}
+.hero-stat b{
+  display:block; font-family: var(--font-display); font-size: 2rem; color: var(--gold);
+}
+.hero-stat span{ font-size: .8rem; color: rgba(246,241,230,.7); }
+
+/* Hero visual: hand-drawn SVG basket illustration composed live in markup */
+.hero-visual{
+  position: relative;
+  display: grid; place-items: center;
+}
+.hero-basket-card{
+  border-radius: var(--r-lg);
+  padding: 1.4rem;
+  transform: rotate(-2deg);
+}
+.hero-basket-card svg{ width: 100%; height: auto; }
+.hero-floating-tag{
+  position: absolute; bottom: -18px; left: -18px;
+  padding: .9rem 1.2rem;
+  border-radius: var(--r-md);
+  display: flex; align-items: center; gap: .7rem;
+  animation: float-y 5s ease-in-out infinite;
+}
+.hero-floating-tag b{ display:block; font-family: var(--font-display); font-size: 1.1rem; color: var(--forest-deep); }
+.hero-floating-tag span{ font-size: .72rem; color: var(--bark); }
+@keyframes float-y{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-10px); }
+}
+
+.scroll-cue{
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  color: rgba(246,241,230,.7); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+  z-index: 2;
+}
+.scroll-cue .mouse{
+  width: 22px; height: 34px; border: 2px solid rgba(246,241,230,.6); border-radius: 12px;
+  position: relative;
+}
+.scroll-cue .mouse::after{
+  content:""; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+  width: 3px; height: 8px; border-radius: 2px; background: var(--gold);
+  animation: scroll-dot 1.6s ease-in-out infinite;
+}
+@keyframes scroll-dot{
+  0%{ opacity: 1; top:6px; } 70%{ opacity:0; top:18px; } 100%{ opacity:0; top:6px; }
+}
+
+/* ============================================================
+   OUR STORY
+============================================================= */
+.story{ background: var(--cream); }
+.story .container{
+  display: grid; grid-template-columns: .95fr 1.05fr; gap: 4rem; align-items: center;
+}
+.story-visual{ position: relative; }
+.story-visual .frame{
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.story-visual .frame svg{ width: 100%; display:block; }
+.story-badge{
+  position: absolute; top: -20px; right: -20px;
+  width: 108px; height: 108px; border-radius: 50%;
+  background: var(--forest-deep);
+  color: var(--cream);
+  display: grid; place-items: center; text-align:center;
+  font-size: .68rem; line-height: 1.3; letter-spacing: .04em;
+  box-shadow: var(--shadow-md);
+  padding: .5rem;
+}
+.story-copy p{ margin-top: 1.1rem; color: var(--bark); font-size: 1.05rem; }
+.story-copy p.lead{
+  font-family: var(--font-display); font-size: 1.4rem; color: var(--forest-deep); font-style: italic; font-weight: 500;
+}
+.story-signature{
+  margin-top: 1.8rem; display:flex; align-items:center; gap: .8rem;
+}
+.story-signature svg{ width: 46px; height: 46px; }
+.story-signature span{ font-family: var(--font-display); font-style: italic; color: var(--forest); }
+
+/* ============================================================
+   INTERACTIVE TIMELINE
+   A vertical "thread" (SVG line) whose stroke-dashoffset is
+   driven by scroll position, literally "weaving" downward as
+   the visitor scrolls — connecting clickable story nodes.
+============================================================= */
+.timeline-section{ background: var(--cream-dark); }
+.timeline-wrap{ position: relative; padding-left: 70px; }
+.timeline-thread{
+  position: absolute; left: 24px; top: 0; bottom: 0; width: 4px;
+}
+.timeline-thread svg{ width: 4px; height: 100%; overflow: visible; }
+.timeline-thread .track{ stroke: rgba(74,55,40,.18); }
+.timeline-thread .fill{
+  stroke: var(--gold);
+  stroke-dasharray: 1 1; /* set numerically by JS to path length */
+  stroke-dashoffset: 1;  /* animated by JS scroll handler */
+  transition: stroke-dashoffset .08s linear;
+}
+.timeline-item{
+  position: relative;
+  padding-bottom: 3rem;
+}
+.timeline-item:last-child{ padding-bottom: 0; }
+.timeline-node{
+  position: absolute; left: -70px; top: 0;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--cream);
+  border: 3px solid var(--rattan);
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 700; color: var(--forest-deep);
+  box-shadow: var(--shadow-sm);
+  transition: background var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
+}
+.timeline-item.active .timeline-node{
+  background: var(--forest-deep); border-color: var(--gold); color: var(--cream);
+  transform: scale(1.08);
+}
+.timeline-card{
+  border-radius: var(--r-md);
+  padding: 1.6rem 1.8rem;
+  cursor: pointer;
+}
+.timeline-card header{
+  display:flex; align-items:center; justify-content: space-between; gap: 1rem;
+}
+.timeline-card h3{ font-size: 1.3rem; }
+.timeline-year{
+  font-family: var(--font-body); font-weight: 700; color: var(--rattan);
+  font-size: .85rem; letter-spacing: .06em;
+}
+.timeline-chevron{
+  width: 22px; height: 22px; flex-shrink:0;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.timeline-item.active .timeline-chevron{ transform: rotate(180deg); }
+.timeline-detail{
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows var(--dur-med) var(--ease-out), opacity var(--dur-med);
+}
+.timeline-item.active .timeline-detail{ grid-template-rows: 1fr; opacity: 1; margin-top: .9rem; }
+.timeline-detail-inner{ overflow: hidden; }
+.timeline-detail p{ color: var(--bark); font-size: .98rem; }
+
+/* ============================================================
+   ARTISANS
+============================================================= */
+.artisans{ background: var(--cream); }
+.artisan-grid{
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem;
+}
+.artisan-card{
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med);
+}
+.artisan-card:hover{ transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.artisan-photo{
+  aspect-ratio: 4/5; overflow:hidden;
+}
+.artisan-photo svg{ width:100%; height:100%; object-fit: cover; }
+.artisan-body{ padding: 1.3rem 1.4rem 1.6rem; }
+.artisan-body h3{ font-size: 1.15rem; }
+.artisan-role{ color: var(--moss); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-top: .2rem; }
+.artisan-quote{ margin-top: .8rem; font-size: .92rem; color: var(--bark); font-style: italic; }
+
+/* ============================================================
+   SUSTAINABILITY
+============================================================= */
+.sustain{
+  background: var(--forest-deep);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.sustain::before{
+  content:""; position:absolute; inset:0;
+  background: radial-gradient(circle at 15% 20%, rgba(200,153,104,.18), transparent 45%),
+              radial-gradient(circle at 85% 80%, rgba(122,139,92,.25), transparent 50%);
+  pointer-events:none;
+}
+.sustain .section-head h2{ color: var(--cream); }
+.sustain .section-head p{ color: rgba(246,241,230,.75); }
+.sustain .eyebrow{ color: var(--rattan-light); }
+
+.sustain-grid{
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem;
+  margin-bottom: 3.5rem;
+}
+.sustain-stat{
+  border-radius: var(--r-md);
+  padding: 1.8rem 1.4rem;
+  text-align: center;
+  background: rgba(246,241,230,.06);
+  border: 1px solid rgba(246,241,230,.14);
+}
+.sustain-stat .num{
+  font-family: var(--font-display); font-size: 2.6rem; color: var(--gold);
+  display: flex; align-items: baseline; justify-content: center; gap: .1rem;
+}
+.sustain-stat .label{ margin-top: .4rem; font-size: .85rem; color: rgba(246,241,230,.75); }
+
+.sustain-points{
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem;
+}
+.sustain-point{
+  padding: 1.6rem;
+  border-radius: var(--r-md);
+  background: rgba(246,241,230,.05);
+  border: 1px solid rgba(246,241,230,.1);
+}
+.sustain-point svg{ width: 34px; height: 34px; stroke: var(--gold); margin-bottom: .8rem; }
+.sustain-point h3{ color: var(--cream); font-size: 1.1rem; }
+.sustain-point p{ margin-top: .5rem; color: rgba(246,241,230,.72); font-size: .92rem; }
+
+/* ============================================================
+   PRODUCT CATALOG
+============================================================= */
+.catalog{ background: var(--cream); }
+.catalog-filters{ display:flex; gap: .7rem; margin-bottom: 2.2rem; flex-wrap: wrap; }
+.filter-chip{
+  padding: .55rem 1.2rem; border-radius: var(--r-pill);
+  border: 1.5px solid var(--forest); font-size: .85rem; font-weight: 600; color: var(--forest-deep);
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+.filter-chip.active, .filter-chip:hover{ background: var(--forest-deep); color: var(--cream); }
+
+.product-grid{
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem;
+}
+.product-card{
+  border-radius: var(--r-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med);
+}
+.product-card:hover, .product-card:focus-within{ transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.product-media{
+  aspect-ratio: 1/1;
+  background: linear-gradient(160deg, var(--cream-dark), var(--cream));
+  position: relative;
+  overflow: hidden;
+}
+.product-media svg{ width: 78%; height: 78%; margin: 11% auto; display:block; filter: drop-shadow(0 14px 18px rgba(74,55,40,.18)); }
+.product-badge{
+  position: absolute; top: .9rem; left: .9rem;
+  background: var(--gold); color: var(--forest-deep);
+  font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+  padding: .3rem .7rem; border-radius: var(--r-pill);
+}
+.product-body{ padding: 1.3rem 1.4rem 1.5rem; display:flex; flex-direction:column; gap: .55rem; flex:1; }
+.product-body h3{ font-size: 1.12rem; }
+.product-desc{ font-size: .86rem; color: var(--bark); flex:1; }
+.product-meta{ display:flex; align-items:center; justify-content: space-between; margin-top: .3rem; }
+.product-price{ font-family: var(--font-display); font-size: 1.35rem; color: var(--forest-deep); font-weight: 700; }
+.product-price small{ font-family: var(--font-body); font-size: .7rem; color: var(--moss); font-weight: 600; }
+.qty-row{ display:flex; align-items:center; gap: .6rem; margin-top: .4rem; }
+.qty-control{
+  display:flex; align-items:center; border: 1.5px solid var(--cream-dark); border-radius: var(--r-pill);
+  overflow: hidden;
+}
+.qty-control button{ width: 32px; height: 32px; font-size: 1.1rem; color: var(--forest-deep); }
+.qty-control button:hover{ background: var(--cream-dark); }
+.qty-control input{
+  width: 34px; text-align:center; border: none; font-weight: 700; -moz-appearance: textfield;
+  background: transparent;
+}
+.qty-control input::-webkit-outer-spin-button, .qty-control input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+
+/* ============================================================
+   FLOATING CART BUTTON + DRAWER
+============================================================= */
+.floating-cart-btn{
+  position: fixed; right: clamp(1rem,3vw,2.4rem); bottom: clamp(1rem,3vw,2.4rem); z-index: 600;
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--rattan));
+  display: grid; place-items:center;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.floating-cart-btn:hover{ transform: scale(1.08) rotate(-6deg); }
+.floating-cart-btn svg{ width: 26px; height:26px; stroke: var(--forest-deep); }
+.floating-cart-btn .cart-badge{ top: -2px; right: -2px; }
+
+.cart-drawer-overlay{
+  position: fixed; inset:0; background: rgba(22,40,31,.45);
+  opacity:0; pointer-events:none; transition: opacity var(--dur-med) var(--ease-soft);
+  z-index: 700;
+}
+.cart-drawer-overlay.open{ opacity:1; pointer-events:auto; }
+
+.cart-drawer{
+  position: fixed; top:0; right:0; bottom:0; width: min(430px, 92vw); z-index: 750;
+  background: var(--cream);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(100%);
+  transition: transform var(--dur-med) var(--ease-out);
+  display: flex; flex-direction: column;
+}
+.cart-drawer.open{ transform: translateX(0); }
+.cart-drawer-head{
+  display:flex; align-items:center; justify-content: space-between;
+  padding: 1.4rem 1.5rem; border-bottom: 1px solid var(--cream-dark);
+}
+.cart-drawer-head h2{ font-size: 1.35rem; }
+.cart-items{ flex:1; overflow-y: auto; padding: 1rem 1.5rem; display:flex; flex-direction:column; gap: 1rem; }
+.cart-item{
+  display:grid; grid-template-columns: 60px 1fr auto; gap: .9rem; align-items:center;
+  padding-bottom: 1rem; border-bottom: 1px dashed var(--cream-dark);
+}
+.cart-item .thumb{
+  width: 60px; height:60px; border-radius: var(--r-sm); background: var(--cream-dark);
+  display:grid; place-items:center; overflow:hidden;
+}
+.cart-item .thumb svg{ width: 70%; height:70%; }
+.cart-item h4{ font-size: .95rem; font-family: var(--font-body); font-weight: 700; }
+.cart-item .line-price{ font-size: .82rem; color: var(--moss); margin-top: .15rem; }
+.cart-item .remove-btn{ font-size: .74rem; color: #a4482f; margin-top: .3rem; font-weight: 600; }
+.cart-item .qty-control{ transform: scale(.9); transform-origin: right center; }
+.cart-empty{ text-align:center; padding: 3rem 1rem; color: var(--bark); }
+.cart-empty svg{ width: 56px; height:56px; margin: 0 auto 1rem; opacity:.5; }
+
+.cart-drawer-foot{ padding: 1.3rem 1.5rem 1.6rem; border-top: 1px solid var(--cream-dark); }
+.cart-total-row{ display:flex; justify-content: space-between; align-items:center; margin-bottom: 1rem; }
+.cart-total-row span{ font-size: .95rem; color: var(--bark); }
+.cart-total-row b{ font-family: var(--font-display); font-size: 1.5rem; color: var(--forest-deep); }
+
+/* ============================================================
+   CHECKOUT
+============================================================= */
+.checkout{ background: var(--cream-dark); }
+.checkout .container{
+  display: grid; grid-template-columns: 1.05fr .95fr; gap: 2.4rem; align-items: start;
+}
+.checkout-card{
+  border-radius: var(--r-lg);
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.checkout-card h3{ font-size: 1.25rem; margin-bottom: 1.3rem; }
+.form-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-field{ display:flex; flex-direction:column; gap: .4rem; margin-bottom: 1rem; }
+.form-field.full{ grid-column: 1 / -1; }
+.form-field label{ font-size: .82rem; font-weight: 700; color: var(--forest-deep); }
+.form-field label .req{ color: #a4482f; }
+.form-field input, .form-field textarea, .form-field select{
+  padding: .8rem 1rem;
+  border: 1.5px solid var(--cream-dark);
+  border-radius: var(--r-sm);
+  background: var(--cream);
+  transition: border-color var(--dur-fast);
+}
+.form-field input:focus, .form-field textarea:focus, .form-field select:focus{
+  border-color: var(--rattan); outline: none;
+}
+.form-field textarea{ resize: vertical; min-height: 90px; }
+.field-error{ font-size: .76rem; color: #a4482f; min-height: 1em; }
+
+.order-summary-list{ display:flex; flex-direction:column; gap: .8rem; margin-bottom: 1.2rem; }
+.order-summary-row{ display:flex; justify-content: space-between; font-size: .92rem; color: var(--bark); }
+.order-summary-row.total{ font-size: 1.1rem; font-weight: 800; color: var(--forest-deep); padding-top: .8rem; border-top: 1.5px solid var(--cream-dark); }
+.order-summary-row b{ color: var(--forest-deep); }
+
+/* PromptPay payment card */
+.payment-card{ text-align:center; margin-top: 1.6rem; }
+.qr-box{
+  width: 220px; height: 220px; margin: 1rem auto; border-radius: var(--r-md);
+  background: var(--white); display:grid; place-items:center; padding: .8rem;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--cream-dark);
+}
+.qr-box img{ width:100%; height:100%; object-fit:contain; border-radius: var(--r-sm); }
+.qr-amount{ font-family: var(--font-display); font-size: 1.6rem; color: var(--forest-deep); margin-top: .6rem; }
+.qr-hint{ font-size: .82rem; color: var(--moss); margin-top: .3rem; }
+
+.upload-box{
+  margin-top: 1.4rem; border: 2px dashed var(--rattan); border-radius: var(--r-md);
+  padding: 1.6rem; text-align:center; cursor:pointer; transition: background var(--dur-fast);
+  position: relative;
+}
+.upload-box:hover, .upload-box.drag{ background: rgba(200,153,104,.08); }
+.upload-box svg{ width:32px; height:32px; margin: 0 auto .6rem; stroke: var(--rattan); }
+.upload-box p{ font-size: .86rem; color: var(--bark); }
+.upload-box input[type=file]{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+.upload-preview{ margin-top: 1rem; }
+.upload-preview img{ max-height: 160px; border-radius: var(--r-sm); margin: 0 auto; box-shadow: var(--shadow-sm); }
+.upload-filename{ font-size: .8rem; color: var(--forest-deep); font-weight:600; margin-top:.5rem; }
+
+/* ============================================================
+   QUESTION FORM + CONTACT
+============================================================= */
+.contact-section{ background: var(--cream); }
+.contact-section .container{
+  display:grid; grid-template-columns: .9fr 1.1fr; gap: 3rem; align-items: start;
+}
+.contact-info-card{
+  border-radius: var(--r-lg); padding: 2rem;
+  background: var(--forest-deep); color: var(--cream);
+}
+.contact-info-card h3{ color: var(--cream); font-size: 1.3rem; }
+.contact-info-row{ display:flex; gap: .9rem; align-items:flex-start; margin-top: 1.4rem; }
+.contact-info-row svg{ width: 22px; height:22px; stroke: var(--gold); flex-shrink:0; margin-top:.2rem; }
+.contact-info-row span{ font-size: .92rem; color: rgba(246,241,230,.82); }
+.social-row{ display:flex; gap: .7rem; margin-top: 1.6rem; }
+.social-row a{
+  width: 38px; height:38px; border-radius:50%; background: rgba(246,241,230,.1);
+  display:grid; place-items:center;
+  transition: background var(--dur-fast);
+}
+.social-row a:hover{ background: var(--gold); }
+.social-row svg{ width:17px; height:17px; stroke: var(--cream); }
+
+/* ============================================================
+   TOAST NOTIFICATIONS
+============================================================= */
+.toast-stack{
+  position: fixed; top: 1.2rem; left: 50%; transform: translateX(-50%);
+  z-index: 999; display:flex; flex-direction:column; gap: .6rem; width: min(380px, 90vw);
+}
+.toast{
+  padding: .9rem 1.2rem; border-radius: var(--r-md);
+  background: var(--forest-deep); color: var(--cream);
+  font-size: .88rem; font-weight: 600;
+  box-shadow: var(--shadow-md);
+  display:flex; align-items:center; gap: .7rem;
+  opacity:0; transform: translateY(-14px);
+  animation: toast-in .35s var(--ease-out) forwards;
+}
+.toast.error{ background: #7d2e1c; }
+.toast.success{ background: var(--forest-deep); }
+@keyframes toast-in{ to{ opacity:1; transform:none; } }
+.toast.leaving{ animation: toast-out .3s var(--ease-soft) forwards; }
+@keyframes toast-out{ to{ opacity:0; transform: translateY(-14px) scale(.96); } }
+
+/* ============================================================
+   BACK TO TOP
+============================================================= */
+.back-to-top{
+  position: fixed; left: clamp(1rem,3vw,2.4rem); bottom: clamp(1rem,3vw,2.4rem); z-index: 590;
+  width: 48px; height:48px; border-radius:50%;
+  background: var(--forest-deep); color: var(--cream);
+  display:grid; place-items:center;
+  opacity:0; pointer-events:none; transform: translateY(10px);
+  transition: opacity var(--dur-fast), transform var(--dur-fast);
+  box-shadow: var(--shadow-md);
+}
+.back-to-top.show{ opacity:1; pointer-events:auto; transform:none; }
+.back-to-top svg{ width:20px; height:20px; }
+
+/* ============================================================
+   FOOTER
+============================================================= */
+.site-footer{ background: var(--bark); color: rgba(246,241,230,.85); padding-top: 4rem; }
+.footer-grid{
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 2.4rem;
+  padding-bottom: 3rem; border-bottom: 1px solid rgba(246,241,230,.15);
+}
+.footer-brand p{ margin-top: 1rem; font-size: .9rem; color: rgba(246,241,230,.65); max-width: 32ch; }
+.footer-col h4{ color: var(--cream); font-family: var(--font-body); font-size: .9rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 1rem; }
+.footer-col a, .footer-col p{ display:block; font-size: .9rem; color: rgba(246,241,230,.68); margin-bottom: .65rem; }
+.footer-col a:hover{ color: var(--gold); }
+.newsletter-row{ display:flex; gap: .5rem; margin-top: .5rem; }
+.newsletter-row input{
+  flex:1; padding: .7rem 1rem; border-radius: var(--r-pill); border:1px solid rgba(246,241,230,.25);
+  background: rgba(246,241,230,.08); color: var(--cream);
+}
+.newsletter-row input::placeholder{ color: rgba(246,241,230,.5); }
+.footer-bottom{
+  display:flex; justify-content: space-between; align-items:center; flex-wrap:wrap; gap: 1rem;
+  padding: 1.6rem 0; font-size: .82rem; color: rgba(246,241,230,.55);
+}
+.footer-bottom a{ color: rgba(246,241,230,.55); margin-left: 1rem; }
+.footer-bottom a:hover{ color: var(--gold); }
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+============================================================= */
+@media (max-width: 1080px){
+  .artisan-grid, .product-grid{ grid-template-columns: repeat(2, 1fr); }
+  .sustain-grid{ grid-template-columns: repeat(2,1fr); }
+  .sustain-points{ grid-template-columns: 1fr; }
+}
+@media (max-width: 900px){
+  .hero .container{ grid-template-columns: 1fr; text-align:center; }
+  .hero-actions, .hero-stats{ justify-content:center; }
+  .hero-visual{ order:-1; max-width: 380px; margin-inline:auto; }
+  .story .container, .contact-section .container, .checkout .container{ grid-template-columns: 1fr; }
+  .story-visual{ order: -1; }
+  .nav-links{ display:none; }
+  .nav-toggle{
+    display:grid; place-items:center; width:44px; height:44px; border-radius:50%;
+    background: rgba(255,255,255,.5); border:1px solid var(--glass-border);
+  }
+  .nav-toggle svg{ width:20px; height:20px; }
+  .nav-links.mobile-open{
+    display:flex; flex-direction:column; position: fixed; top: 78px; right: 1rem; left: 1rem;
+    background: var(--cream); border-radius: var(--r-md); padding: 1.4rem; box-shadow: var(--shadow-lg);
+    gap: 1.1rem; z-index: 550;
+  }
+}
+@media (max-width: 720px){
+  .artisan-grid, .product-grid{ grid-template-columns: 1fr; }
+  .form-grid{ grid-template-columns: 1fr; }
+  .footer-grid{ grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px){
+  .footer-grid{ grid-template-columns: 1fr; }
+  .hero-stats{ gap:1.2rem; flex-wrap:wrap; }
+}
+
+/* ============================================================
+   PRINT STYLES
+   Keep an order confirmation or story page legible if printed —
+   strip decorative chrome and force dark text on a white page.
+============================================================= */
+@media print{
+  .site-header, .floating-cart-btn, .back-to-top, .cart-drawer,
+  .cart-drawer-overlay, .toast-stack, .scroll-cue, .nav-toggle{
+    display: none !important;
+  }
+  body{ background: #fff; color: #000; }
+  section{ padding: 1.2rem 0; }
+  .hero{ min-height: auto; background: #fff; }
+  .hero-copy h1, .hero-copy p{ color: #000; }
+  .glass{ backdrop-filter: none; background: #fff; border: 1px solid #ccc; }
+}
+
+/* ============================================================
+   HIGH-CONTRAST / FORCED-COLORS SUPPORT
+   Ensure interactive controls keep a visible boundary when the
+   OS forced-colors mode strips custom backgrounds/gradients.
+============================================================= */
+@media (forced-colors: active){
+  .btn, .filter-chip, .qty-control, .icon-btn, .floating-cart-btn{
+    border: 1px solid CanvasText;
+  }
+  [data-reveal]{ opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Skip link: jumps keyboard users straight to main content -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Live region used for polite toast/status announcements -->
+<div id="ariaLive" class="sr-only" aria-live="polite"></div>
+
+<!-- ============================================================
+     HEADER / NAVIGATION
+============================================================= -->
+<header class="site-header" id="siteHeader">
+  <div class="container glass" style="border-radius:999px;">
+    <a href="#hero" class="brand" aria-label="Wai Rattan home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 14c4-8 12-8 16 0-4 3-12 3-16 0Z" stroke="#f6f1e6" stroke-width="1.6"/></svg>
+      </span>
+      Wai Rattan
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#story">Our Story</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#artisans">Artisans</a>
+      <a href="#sustainability">Sustainability</a>
+      <a href="#catalog">Shop</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="cartOpenBtn" aria-haspopup="dialog" aria-label="Open shopping cart">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 12.4A2 2 0 0 0 9.36 18H18a2 2 0 0 0 2-1.6L21.5 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="21" r="1.4" fill="currentColor"/><circle cx="17.5" cy="21" r="1.4" fill="currentColor"/></svg>
+        <span class="cart-badge" id="cartBadge" hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+
+<!-- ============================================================
+     HERO SECTION
+     Parallax canopy shapes + a hand-illustrated basket. Layers
+     are transformed at different rates on scroll via JS.
+============================================================= -->
+<section class="hero" id="hero" aria-label="Introduction">
+  <div class="hero-parallax-layer" id="parallaxLayer1" aria-hidden="true">
+    <div class="hero-glow"></div>
+    <svg class="hero-leaf" style="top:8%;left:4%;width:120px" viewBox="0 0 100 100"><path d="M50 5C20 25 15 60 50 95C85 60 80 25 50 5Z" fill="#3d6350" opacity=".5"/></svg>
+    <svg class="hero-leaf" style="bottom:10%;left:10%;width:90px" viewBox="0 0 100 100"><path d="M50 5C20 25 15 60 50 95C85 60 80 25 50 5Z" fill="#c89968" opacity=".35"/></svg>
+  </div>
+  <div class="hero-parallax-layer" id="parallaxLayer2" aria-hidden="true">
+    <svg class="hero-leaf" style="top:22%;right:8%;width:160px" viewBox="0 0 100 100"><path d="M50 5C20 25 15 60 50 95C85 60 80 25 50 5Z" fill="#7a8b5c" opacity=".3"/></svg>
+  </div>
+  <div class="hero-grain" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="hero-copy" data-reveal="left">
+      <p class="eyebrow">Grown in the forest · Woven by hand</p>
+      <h1>Every basket is a season of rain, <em>held together by hand.</em></h1>
+      <p>Wai Rattan is a community of forest-based artisans in Northern Thailand who harvest wild rattan sustainably and weave it into baskets and homeware — one cane, one household, one story at a time.</p>
+      <div class="hero-actions">
+        <a href="#story" class="btn btn-primary">Read Our Story</a>
+        <a href="#catalog" class="btn btn-gold">Shop the Collection</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b data-counter data-target="42">0</b><span>Artisan Families</span></div>
+        <div class="hero-stat"><b data-counter data-target="1200">0</b><span>Baskets Woven / yr</span></div>
+        <div class="hero-stat"><b data-counter data-target="0" data-decimals="1">0</b><span>Rainforest, Hectares Restored (k)</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-reveal="scale">
+      <div class="hero-basket-card glass">
+        <!-- Original inline illustration of a woven basket (no external image asset) -->
+        <svg viewBox="0 0 300 300" role="img" aria-label="Illustration of a handwoven rattan basket">
+          <ellipse cx="150" cy="270" rx="95" ry="14" fill="#16281f" opacity=".15"/>
+          <path d="M70 120 Q150 90 230 120 L215 240 Q150 265 85 240 Z" fill="#e3c18f"/>
+          <g stroke="#a9723f" stroke-width="3" fill="none" opacity=".7">
+            <path d="M75 140 Q150 118 225 140"/>
+            <path d="M78 165 Q150 142 222 165"/>
+            <path d="M81 190 Q150 168 219 190"/>
+            <path d="M85 215 Q150 195 215 215"/>
+            <path d="M89 238 Q150 220 211 238"/>
+          </g>
+          <g stroke="#7a4d29" stroke-width="2.4" fill="none" opacity=".55">
+            <path d="M92 128 L84 245"/>
+            <path d="M114 118 L108 252"/>
+            <path d="M136 112 L133 258"/>
+            <path d="M150 110 L150 260"/>
+            <path d="M164 112 L167 258"/>
+            <path d="M186 118 L192 252"/>
+            <path d="M208 128 L216 245"/>
+          </g>
+          <path d="M64 118 Q150 82 236 118 Q150 140 64 118Z" fill="#c89968"/>
+        </svg>
+      </div>
+      <div class="hero-floating-tag glass">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2l1.8 5.6H20l-4.6 3.4 1.8 5.6L12 13.2 6.8 16.6l1.8-5.6L4 7.6h6.2Z" fill="#cf9a3f"/></svg>
+        <div>
+          <b>100% Handwoven</b>
+          <span>No two baskets alike</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="mouse"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     OUR STORY
+============================================================= -->
+<section class="story" id="story" aria-labelledby="story-heading">
+  <div class="container">
+    <div class="story-visual" data-reveal="left">
+      <div class="frame">
+        <svg viewBox="0 0 400 460" role="img" aria-label="Illustration of an artisan weaving rattan beside the forest">
+          <rect width="400" height="460" fill="#3d6350"/>
+          <path d="M0 300 Q100 250 200 300 T400 290 V460 H0Z" fill="#2d4a3a"/>
+          <circle cx="310" cy="90" r="46" fill="#e3c18f" opacity=".7"/>
+          <path d="M0 120 Q80 60 160 120 T320 110 T400 130 V0 H0Z" fill="#16281f"/>
+          <g transform="translate(120,250)">
+            <ellipse cx="0" cy="150" rx="70" ry="10" fill="#000" opacity=".15"/>
+            <path d="M-40 40 Q0 10 40 40 V120 Q0 140 -40 120Z" fill="#c89968"/>
+            <circle cx="0" cy="-30" r="26" fill="#e3c18f"/>
+            <path d="M-26 -10 Q0 10 26 -10 L20 60 Q0 70 -20 60Z" fill="#4a3728"/>
+          </g>
+        </svg>
+      </div>
+      <div class="story-badge">Est. 1998 · Nan Province</div>
+    </div>
+    <div class="story-copy" data-reveal="right">
+      <span class="eyebrow">Our Story</span>
+      <h2 id="story-heading">A craft passed hand to hand, not factory to shelf.</h2>
+      <p class="lead">"We don't cut the forest — we listen to it, and it tells us which cane is ready."</p>
+      <p>Twenty-six years ago, three families in the hills of Nan Province began weaving rattan the way their grandparents had: harvesting only mature cane, leaving the young shoots to grow, and trading baskets for rice at the village market.</p>
+      <p>Today, Wai Rattan is a cooperative of 42 artisan families spread across four forest villages. We still harvest by hand, still dry each cane in the sun for eleven days, and still finish every basket without a single machine.</p>
+      <div class="story-signature">
+        <svg viewBox="0 0 60 60"><path d="M5 40 Q20 10 30 30 T55 20" stroke="#2d4a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        <span>— Mae Somsri, Founding Weaver</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="woven-divider" aria-hidden="true"></div>
+
+<!-- ============================================================
+     INTERACTIVE TIMELINE
+============================================================= -->
+<section class="timeline-section" id="timeline" aria-labelledby="timeline-heading">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <span class="eyebrow">How We Grew</span>
+      <h2 id="timeline-heading">A Woven Timeline</h2>
+      <p>Click any milestone to unfold its story. The gold thread fills in as you scroll — a literal weave connecting each chapter.</p>
+    </div>
+
+    <div class="timeline-wrap" id="timelineWrap">
+      <div class="timeline-thread" aria-hidden="true">
+        <svg preserveAspectRatio="none" viewBox="0 0 4 100">
+          <line class="track" x1="2" y1="0" x2="2" y2="100" stroke-width="4" vector-effect="non-scaling-stroke"/>
+          <line class="fill" id="threadFill" x1="2" y1="0" x2="2" y2="100" stroke-width="4" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+
+      <ol id="timelineList">
+        <!-- Timeline items are rendered here by JS from the TIMELINE_DATA array -->
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MEET OUR ARTISANS
+============================================================= -->
+<section class="artisans" id="artisans" aria-labelledby="artisans-heading">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">The Hands Behind It</span>
+      <h2 id="artisans-heading">Meet Our Artisans</h2>
+      <p>Four faces from a community of forty-two. Every basket you buy is signed, in spirit, by someone below.</p>
+    </div>
+    <div class="artisan-grid" id="artisanGrid" data-reveal-group>
+      <!-- Artisan cards rendered by JS from ARTISAN_DATA -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SUSTAINABILITY
+============================================================= -->
+<section class="sustain" id="sustainability" aria-labelledby="sustain-heading">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <span class="eyebrow">Forest First</span>
+      <h2 id="sustain-heading">Sustainability Is the Whole Point</h2>
+      <p>We measure success the way the forest does: in what regrows, not just what we sell.</p>
+    </div>
+
+    <div class="sustain-grid" data-reveal-group>
+      <div class="sustain-stat" data-reveal="scale">
+        <div class="num"><span data-counter data-target="0" data-decimals="2">0</span><span>k</span></div>
+        <div class="label">Hectares of Forest Stewarded</div>
+      </div>
+      <div class="sustain-stat" data-reveal="scale" style="--stagger:1">
+        <div class="num"><span data-counter data-target="100">0</span>%</div>
+        <div class="label">Hand-Harvested, Zero Machinery</div>
+      </div>
+      <div class="sustain-stat" data-reveal="scale" style="--stagger:2">
+        <div class="num"><span data-counter data-target="3">0</span>–5yr</div>
+        <div class="label">Regrowth Cycle Before Re-Harvest</div>
+      </div>
+      <div class="sustain-stat" data-reveal="scale" style="--stagger:3">
+        <div class="num"><span data-counter data-target="0">0</span></div>
+        <div class="label">Synthetic Dyes or Plastics Used</div>
+      </div>
+    </div>
+
+    <div class="sustain-points" data-reveal-group>
+      <div class="sustain-point" data-reveal="left">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3c4 4 6 8 6 11a6 6 0 0 1-12 0c0-3 2-7 6-11Z" stroke="currentColor" stroke-width="1.6"/></svg>
+        <h3>Selective Harvest</h3>
+        <p>Only fully matured rattan canes are cut, chosen one stem at a time by eye, leaving younger shoots to keep growing.</p>
+      </div>
+      <div class="sustain-point" data-reveal="fade" style="--stagger:1">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M4 6h10M4 18h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>Fair Trade Wages</h3>
+        <p>Every artisan is paid per finished piece at a rate set by the cooperative, not a middleman — no piecework exploitation.</p>
+      </div>
+      <div class="sustain-point" data-reveal="right" style="--stagger:2">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>Zero-Waste Finishing</h3>
+        <p>Offcuts become kindling for community kitchens; nothing that comes out of the forest leaves as landfill.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRODUCT CATALOG
+============================================================= -->
+<section class="catalog" id="catalog" aria-labelledby="catalog-heading">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Storytelling Commerce</span>
+      <h2 id="catalog-heading">Shop the Collection</h2>
+      <p>Each piece below is finished by a named artisan family. Add a story to your cart, not just a product.</p>
+    </div>
+
+    <div class="catalog-filters" role="tablist" aria-label="Filter products by category" id="catalogFilters">
+      <!-- Filter chips rendered by JS -->
+    </div>
+
+    <div class="product-grid" id="productGrid" data-reveal-group>
+      <!-- Product cards rendered by JS from PRODUCTS array -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CHECKOUT
+============================================================= -->
+<section class="checkout" id="checkout" aria-labelledby="checkout-heading">
+  <div class="container">
+    <div class="section-head" data-reveal style="grid-column:1/-1;">
+      <span class="eyebrow">Almost There</span>
+      <h2 id="checkout-heading">Checkout</h2>
+      <p>Fill in your details, confirm your order, then pay instantly by PromptPay QR.</p>
+    </div>
+
+    <!-- Customer information + order form -->
+    <div class="checkout-card" data-reveal="left">
+      <h3>Customer Information</h3>
+      <form id="checkoutForm" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="custName">Full Name <span class="req">*</span></label>
+            <input type="text" id="custName" name="name" autocomplete="name" required>
+            <span class="field-error" id="err-custName"></span>
+          </div>
+          <div class="form-field">
+            <label for="custPhone">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="custPhone" name="phone" autocomplete="tel" placeholder="08X-XXX-XXXX" required>
+            <span class="field-error" id="err-custPhone"></span>
+          </div>
+          <div class="form-field full">
+            <label for="custEmail">Email <span class="req">*</span></label>
+            <input type="email" id="custEmail" name="email" autocomplete="email" required>
+            <span class="field-error" id="err-custEmail"></span>
+          </div>
+          <div class="form-field full">
+            <label for="custAddress">Shipping Address <span class="req">*</span></label>
+            <textarea id="custAddress" name="address" required placeholder="House no., street, sub-district, district, province, postal code"></textarea>
+            <span class="field-error" id="err-custAddress"></span>
+          </div>
+          <div class="form-field full">
+            <label for="custNote">Order Note (optional)</label>
+            <textarea id="custNote" name="note" placeholder="Gift wrap? Delivery instructions?"></textarea>
+          </div>
+        </div>
+
+        <!-- PromptPay payment card lives inside the same form so the slip submits together -->
+        <div class="payment-card">
+          <h3 style="margin-bottom:.3rem;">Pay by PromptPay</h3>
+          <p style="font-size:.85rem;color:var(--bark);">Scan with any Thai banking app. The QR updates automatically with your order total.</p>
+          <div class="qr-box">
+            <img id="promptpayQr" alt="PromptPay QR code for this order's total amount" width="220" height="220">
+          </div>
+          <div class="qr-amount" id="qrAmountLabel">฿0.00</div>
+          <div class="qr-hint">PromptPay ID: <span id="qrIdLabel">081-234-5678</span></div>
+
+          <label class="upload-box" for="slipUpload" id="uploadBox">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7 9m5-5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <p><strong>Upload payment slip</strong><br>PNG or JPG, after you've paid</p>
+            <input type="file" id="slipUpload" accept="image/*">
+          </label>
+          <div class="upload-preview" id="uploadPreview" hidden>
+            <img id="uploadPreviewImg" alt="Preview of uploaded payment slip">
+            <div class="upload-filename" id="uploadFilename"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:1.6rem;" id="submitOrderBtn">
+          Confirm Order &amp; Submit
+        </button>
+        <p style="font-size:.78rem;color:var(--moss);margin-top:.8rem;text-align:center;">
+          Your order is sent securely to our order log. We'll confirm by phone or email within 24 hours.
+        </p>
+      </form>
+    </div>
+
+    <!-- Order summary sidebar -->
+    <div class="checkout-card" data-reveal="right" style="position:sticky; top:6.5rem;">
+      <h3>Order Summary</h3>
+      <div class="order-summary-list" id="orderSummaryList">
+        <!-- Populated live from cart state -->
+      </div>
+      <div class="order-summary-row">
+        <span>Subtotal</span><b id="sumSubtotal">฿0.00</b>
+      </div>
+      <div class="order-summary-row">
+        <span>Shipping</span><b id="sumShipping">฿0.00</b>
+      </div>
+      <div class="order-summary-row total">
+        <span>Total</span><b id="sumTotal">฿0.00</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="woven-divider" aria-hidden="true"></div>
+
+<!-- ============================================================
+     QUESTION FORM + CONTACT
+============================================================= -->
+<section class="contact-section" id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact-info-card" data-reveal="left">
+      <span class="eyebrow" style="color:var(--rattan-light);">Get In Touch</span>
+      <h3 style="margin-top:.6rem;">Contact Wai Rattan</h3>
+      <div class="contact-info-row">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 5h18v14H3z" stroke="currentColor" stroke-width="1.6"/><path d="m3 6 9 7 9-7" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>hello@wairattan.coop</span>
+      </div>
+      <div class="contact-info-row">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3A19.5 19.5 0 0 1 5 13a19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4 2.1h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L7.9 9.9a16 16 0 0 0 6.2 6.2l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2Z" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>+66 81 234 5678</span>
+      </div>
+      <div class="contact-info-row">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Ban Wai Village, Nan Province, Thailand</span>
+      </div>
+      <div class="social-row">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none"><path d="M15 8h2V5h-2a4 4 0 0 0-4 4v2H9v3h2v6h3v-6h2.2l.8-3H14V9a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Line"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="6" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      </div>
+    </div>
+
+    <div data-reveal="right">
+      <div class="section-head">
+        <span class="eyebrow">Questions?</span>
+        <h2 id="contact-heading">Ask Us Anything</h2>
+        <p>Curious about a custom order, bulk pricing, or how the weave is done? Send it straight to our team.</p>
+      </div>
+      <form id="questionForm" class="checkout-card" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="qName">Your Name <span class="req">*</span></label>
+            <input type="text" id="qName" name="name" autocomplete="name" required>
+            <span class="field-error" id="err-qName"></span>
+          </div>
+          <div class="form-field">
+            <label for="qEmail">Email <span class="req">*</span></label>
+            <input type="email" id="qEmail" name="email" autocomplete="email" required>
+            <span class="field-error" id="err-qEmail"></span>
+          </div>
+          <div class="form-field full">
+            <label for="qTopic">Topic</label>
+            <select id="qTopic" name="topic">
+              <option value="Custom Order">Custom Order</option>
+              <option value="Bulk / Wholesale">Bulk / Wholesale</option>
+              <option value="Shipping">Shipping</option>
+              <option value="Partnership">Partnership</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="qMessage">Message <span class="req">*</span></label>
+            <textarea id="qMessage" name="message" required placeholder="Tell us what you'd like to know..."></textarea>
+            <span class="field-error" id="err-qMessage"></span>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-ghost btn-block" id="submitQuestionBtn">Send Question</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FLOATING CART BUTTON
+============================================================= -->
+<button class="floating-cart-btn" id="floatingCartBtn" aria-haspopup="dialog" aria-label="Open shopping cart">
+  <svg viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 12.4A2 2 0 0 0 9.36 18H18a2 2 0 0 0 2-1.6L21.5 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="21" r="1.4" fill="currentColor"/><circle cx="17.5" cy="21" r="1.4" fill="currentColor"/></svg>
+  <span class="cart-badge" id="floatingCartBadge" hidden>0</span>
+</button>
+
+<!-- Back to top -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<!-- ============================================================
+     CART DRAWER
+============================================================= -->
+<div class="cart-drawer-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+  <div class="cart-drawer-head">
+    <h2>Your Basket</h2>
+    <button class="icon-btn" id="cartCloseBtn" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItemsList">
+    <!-- Cart line items rendered by JS -->
+  </div>
+  <div class="cart-drawer-foot">
+    <div class="cart-total-row"><span>Subtotal</span><b id="drawerSubtotal">฿0.00</b></div>
+    <a href="#checkout" class="btn btn-primary btn-block" id="drawerCheckoutBtn">Go to Checkout</a>
+  </div>
+</aside>
+
+<!-- ============================================================
+     TOAST STACK
+============================================================= -->
+<div class="toast-stack" id="toastStack" aria-hidden="true"></div>
+
+<!-- ============================================================
+     FOOTER
+============================================================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand" style="color:var(--cream);">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 14c4-8 12-8 16 0-4 3-12 3-16 0Z" stroke="#f6f1e6" stroke-width="1.6"/></svg>
+          </span>
+          Wai Rattan
+        </div>
+        <p>A forest-based artisan cooperative in Nan Province, Thailand, weaving sustainable rattan homeware since 1998.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#story">Our Story</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#artisans">Artisans</a>
+        <a href="#sustainability">Sustainability</a>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#catalog">Catalog</a>
+        <a href="#checkout">Checkout</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Stay Woven In</h4>
+        <p>Get new-harvest drops and village stories, twice a season.</p>
+        <form class="newsletter-row" id="newsletterForm">
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input type="email" id="newsletterEmail" placeholder="you@email.com" required>
+          <button type="submit" class="btn btn-gold btn-sm">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="footerYear"></span> Wai Rattan Cooperative. All rights reserved.</span>
+      <div><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================================================================
+   WAI RATTAN — APPLICATION SCRIPT
+   Vanilla ES6, no frameworks or libraries. Organized into small
+   modules: config, data, utilities, animation engine, cart,
+   catalog, timeline, forms/payment, and a bootstrap at the end.
+================================================================= */
+(() => {
+  "use strict";
+
+  /* ==============================================================
+     0. CONFIGURATION
+     Replace these placeholders with your own values:
+       - GOOGLE_SCRIPT_URL: the deployed Web App URL of a Google
+         Apps Script bound to a Google Sheet (see setup notes below
+         each fetch call for the expected doPost() shape).
+       - PROMPTPAY_ID: your real PromptPay-linked phone number or
+         national ID, digits only.
+  =============================================================== */
+  const CONFIG = Object.freeze({
+    GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/REPLACE_WITH_YOUR_DEPLOYMENT_ID/exec",
+    PROMPTPAY_ID: "0812345678",     // Thai mobile number linked to PromptPay
+    SHIPPING_FLAT_RATE: 60,          // THB, flat-rate domestic shipping
+    FREE_SHIPPING_THRESHOLD: 1500,   // THB, orders at/above this ship free
+    CURRENCY_SYMBOL: "฿"
+  });
+
+  /* ==============================================================
+     1. DATA
+     Product catalog, artisan bios, and timeline milestones.
+     Product art is drawn as inline SVG so the page has zero
+     external image dependencies and stays fast + copyright-safe.
+  =============================================================== */
+  const PRODUCTS = [
+    {
+      id: "basket-5",
+      name: "Forest Rattan Basket 5\"",
+      category: "Baskets",
+      price: 390,
+      badge: "Best Seller",
+      desc: "A palm-sized catch-all for keys, jewelry, or a single ripe mango. Woven by Mae Somsri's household.",
+      art: basketArt(0.75, "#e3c18f")
+    },
+    {
+      id: "basket-8",
+      name: "Forest Rattan Basket 8\"",
+      category: "Baskets",
+      price: 690,
+      badge: "",
+      desc: "Our most popular size — fruit bowl, bread basket, or bathroom catch-all. Deep enough for daily life.",
+      art: basketArt(1, "#dcb27f")
+    },
+    {
+      id: "basket-10",
+      name: "Forest Rattan Basket 10\"",
+      category: "Baskets",
+      price: 990,
+      badge: "Limited",
+      desc: "A statement centerpiece basket, hand-finished with a double-rim weave for extra strength.",
+      art: basketArt(1.18, "#cf9a3f")
+    },
+    {
+      id: "yeti-organizer",
+      name: "Yeti Organizer",
+      category: "Organizers",
+      price: 1290,
+      badge: "New",
+      desc: "A rigid, tri-compartment desk and kitchen organizer — rattan's answer to plastic storage bins.",
+      art: yetiArt()
+    }
+  ];
+
+  const ARTISANS = [
+    { name: "Mae Somsri", role: "Founding Weaver, est. 1998", quote: "I still count the rings on every cane before I cut it.", art: personArt("#c89968","#4a3728") },
+    { name: "Lung Boon", role: "Master Rim-Binder", quote: "The rim is the hardest lie a basket tells — it must look effortless.", art: personArt("#7a8b5c","#2d4a3a") },
+    { name: "Nok Ariya", role: "Dye & Finish Specialist", quote: "We use turmeric and mangosteen skin. The forest already has every color.", art: personArt("#e3c18f","#4a3728") },
+    { name: "Ple Kittisak", role: "Youngest Cooperative Member", quote: "My grandmother taught me the weave; I'm teaching my daughter the numbers.", art: personArt("#cf9a3f","#16281f") }
+  ];
+
+  const TIMELINE_DATA = [
+    { year: "1998", title: "Three Families, One Village", body: "Wai Rattan begins as an informal trade between three households in Ban Wai, swapping baskets for rice and salt at the weekly market." },
+    { year: "2004", title: "The Cooperative Forms", body: "Twelve families formalize a cooperative structure, agreeing on shared harvest zones and a fair, transparent per-piece wage." },
+    { year: "2011", title: "Sustainable Harvest Charter", body: "The cooperative adopts a written harvest charter: only mature cane is cut, and every plot rests 3–5 years before re-harvest." },
+    { year: "2017", title: "First Export Order", body: "A homeware boutique in Bangkok places the cooperative's first order outside the province — 200 baskets, hand-delivered by truck." },
+    { year: "2023", title: "42 Families Strong", body: "The cooperative now spans four villages and 42 families, stewarding over 1,200 hectares of forest under the harvest charter." },
+    { year: "Today", title: "Storytelling Commerce", body: "This very page — every basket sold here funds the next season's harvest, wages, and forest restoration work." }
+  ];
+
+  /* ---- inline SVG generators (kept small & parametric) ---- */
+  function basketArt(scale, rimColor){
+    const s = scale;
+    return `<svg viewBox="0 0 200 180" role="img" aria-hidden="true">
+      <ellipse cx="100" cy="168" rx="${70*s}" ry="8" fill="#16281f" opacity=".12"/>
+      <path d="M${100-60*s} 70 Q100 ${50}  ${100+60*s} 70 L${100+52*s} 150 Q100 165 ${100-52*s} 150 Z" fill="#e9cd9e"/>
+      <g stroke="#a9723f" stroke-width="2.2" fill="none" opacity=".65">
+        <path d="M${100-56*s} 85 Q100 70 ${100+56*s} 85"/>
+        <path d="M${100-55*s} 102 Q100 88 ${100+55*s} 102"/>
+        <path d="M${100-54*s} 119 Q100 106 ${100+54*s} 119"/>
+        <path d="M${100-53*s} 136 Q100 124 ${100+53*s} 136"/>
+      </g>
+      <path d="M${100-64*s} 68 Q100 ${44} ${100+64*s} 68 Q100 88 ${100-64*s} 68Z" fill="${rimColor}"/>
+    </svg>`;
+  }
+  function yetiArt(){
+    return `<svg viewBox="0 0 200 180" role="img" aria-hidden="true">
+      <ellipse cx="100" cy="168" rx="66" ry="8" fill="#16281f" opacity=".12"/>
+      <rect x="40" y="70" width="120" height="86" rx="14" fill="#dcb27f"/>
+      <rect x="40" y="70" width="120" height="86" rx="14" fill="none" stroke="#a9723f" stroke-width="2"/>
+      <line x1="80" y1="70" x2="80" y2="156" stroke="#a9723f" stroke-width="2"/>
+      <line x1="120" y1="70" x2="120" y2="156" stroke="#a9723f" stroke-width="2"/>
+      <path d="M40 92 H160 M40 114 H160 M40 136 H160" stroke="#7a4d29" stroke-width="1.4" opacity=".5"/>
+      <rect x="36" y="58" width="128" height="16" rx="8" fill="#cf9a3f"/>
+    </svg>`;
+  }
+  function personArt(shirt, hair){
+    return `<svg viewBox="0 0 200 250" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
+      <rect width="200" height="250" fill="#f0e6d2"/>
+      <circle cx="100" cy="200" r="90" fill="${shirt}" opacity=".9"/>
+      <circle cx="100" cy="95" r="46" fill="#e9cd9e"/>
+      <path d="M54 80 Q100 30 146 80 Q146 60 100 55 Q54 60 54 80Z" fill="${hair}"/>
+      <circle cx="82" cy="98" r="4" fill="#4a3728"/>
+      <circle cx="118" cy="98" r="4" fill="#4a3728"/>
+      <path d="M84 118 Q100 128 116 118" stroke="#4a3728" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  /* ==============================================================
+     2. UTILITIES
+  =============================================================== */
+  const $  = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+  /** Format a number as Thai Baht currency, e.g. 1290 -> "฿1,290.00" */
+  function money(n){
+    return CONFIG.CURRENCY_SYMBOL + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  /** Debounce helper for scroll/resize-heavy handlers */
+  function debounce(fn, wait = 100){
+    let t;
+    return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); };
+  }
+
+  /** Basic, forgiving validators */
+  const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+  const isPhone = (v) => /^[0-9+\-\s()]{7,15}$/.test(v.trim());
+
+  /** Announce a message to assistive tech via the aria-live region */
+  function announce(msg){
+    const live = $("#ariaLive");
+    if (live) live.textContent = msg;
+  }
+
+  /* ==============================================================
+     3. TOAST NOTIFICATIONS
+  =============================================================== */
+  function toast(message, type = "success"){
+    const stack = $("#toastStack");
+    const el = document.createElement("div");
+    el.className = `toast ${type}`;
+    el.setAttribute("role", "status");
+    el.textContent = message;
+    stack.appendChild(el);
+    announce(message);
+    setTimeout(() => {
+      el.classList.add("leaving");
+      el.addEventListener("animationend", () => el.remove(), { once: true });
+    }, 3400);
+  }
+
+  /* ==============================================================
+     4. SCROLL-REVEAL ANIMATION ENGINE (IntersectionObserver)
+     Adds ".in-view" to any [data-reveal] element once it enters
+     the viewport. Elements inside [data-reveal-group] get a
+     staggered transition-delay based on their DOM order.
+  =============================================================== */
+  function initScrollReveal(){
+    const groups = $$("[data-reveal-group]");
+    groups.forEach(group => {
+      Array.from(group.children).forEach((child, i) => {
+        if (!child.style.getPropertyValue("--stagger")) {
+          child.style.setProperty("--stagger", i);
+        }
+        if (!child.hasAttribute("data-reveal")) child.setAttribute("data-reveal", "scale");
+      });
+    });
+
+    const targets = $$("[data-reveal]");
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach(t => t.classList.add("in-view"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -60px 0px" });
+    targets.forEach(t => io.observe(t));
+  }
+
+  /* ==============================================================
+     5. COUNTER ANIMATION
+     Animates any [data-counter] element's textContent from 0 to
+     its data-target once visible, easing out for a natural feel.
+  =============================================================== */
+  function easeOutQuad(t){ return t * (2 - t); }
+
+  function animateCounter(el){
+    const target = parseFloat(el.dataset.target || "0");
+    const decimals = parseInt(el.dataset.decimals || "0", 10);
+    const duration = 1800;
+    // Special-case a couple of stats whose "real" displayed target
+    // differs from a plain integer (e.g. hectares in thousands).
+    const displayTarget = el.closest(".hero-stat") && el.dataset.decimals === "1" ? 1.2
+                         : el.closest(".sustain-stat") && decimals === 2 ? 1.2
+                         : target;
+    let start = null;
+    function step(ts){
+      if (start === null) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      const eased = easeOutQuad(progress);
+      const value = displayTarget * eased;
+      el.textContent = decimals > 0 ? value.toFixed(decimals) : Math.round(value).toLocaleString();
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = decimals > 0 ? displayTarget.toFixed(decimals) : Math.round(displayTarget).toLocaleString();
+    }
+    requestAnimationFrame(step);
+  }
+
+  function initCounters(){
+    const counters = $$("[data-counter]");
+    if (!("IntersectionObserver" in window)) {
+      counters.forEach(animateCounter);
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(c => io.observe(c));
+  }
+
+  /* ==============================================================
+     6. PARALLAX HERO
+     Two decorative layers move at different speeds as the user
+     scrolls the hero into and out of view. Skipped entirely for
+     users who prefer reduced motion.
+  =============================================================== */
+  function initParallax(){
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+    const layer1 = $("#parallaxLayer1");
+    const layer2 = $("#parallaxLayer2");
+    const hero = $("#hero");
+    if (!hero) return;
+
+    const onScroll = () => {
+      const rect = hero.getBoundingClientRect();
+      // Only compute while the hero is anywhere near the viewport
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      const progress = -rect.top; // 0 at top of page, grows as user scrolls past
+      if (layer1) layer1.style.transform = `translateY(${progress * 0.15}px)`;
+      if (layer2) layer2.style.transform = `translateY(${progress * 0.3}px)`;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ==============================================================
+     7. HEADER SCROLL STATE + SMOOTH SCROLL + MOBILE NAV
+  =============================================================== */
+  function initHeader(){
+    const header = $("#siteHeader");
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Mobile nav toggle
+    const toggle = $("#navToggle");
+    const links = $("#navLinks");
+    toggle?.addEventListener("click", () => {
+      const isOpen = links.classList.toggle("mobile-open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    // Close mobile nav after choosing a link
+    $$("#navLinks a").forEach(a => a.addEventListener("click", () => {
+      links.classList.remove("mobile-open");
+      toggle?.setAttribute("aria-expanded", "false");
+    }));
+
+    // Back-to-top button visibility + action
+    const backBtn = $("#backToTop");
+    window.addEventListener("scroll", debounce(() => {
+      backBtn.classList.toggle("show", window.scrollY > 800);
+    }, 50), { passive: true });
+    backBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+
+  /* ==============================================================
+     8. TIMELINE — render, expand/collapse, scroll "thread" fill
+  =============================================================== */
+  function renderTimeline(){
+    const list = $("#timelineList");
+    list.innerHTML = TIMELINE_DATA.map((item, i) => `
+      <li class="timeline-item" data-index="${i}">
+        <div class="timeline-node" aria-hidden="true">${i + 1}</div>
+        <div class="timeline-card glass" role="button" tabindex="0" aria-expanded="false"
+             aria-controls="timeline-detail-${i}">
+          <header>
+            <div>
+              <span class="timeline-year">${item.year}</span>
+              <h3>${item.title}</h3>
+            </div>
+            <svg class="timeline-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="#2d4a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </header>
+          <div class="timeline-detail" id="timeline-detail-${i}">
+            <div class="timeline-detail-inner">
+              <p>${item.body}</p>
+            </div>
+          </div>
+        </div>
+      </li>
+    `).join("");
+
+    // Click / keyboard toggle for each timeline card
+    $$(".timeline-item", list).forEach(item => {
+      const card = $(".timeline-card", item);
+      const toggleItem = () => {
+        const nowActive = !item.classList.contains("active");
+        item.classList.toggle("active", nowActive);
+        card.setAttribute("aria-expanded", String(nowActive));
+      };
+      card.addEventListener("click", toggleItem);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleItem(); }
+      });
+    });
+
+    // Auto-expand the first milestone once visible, as an inviting default
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          $(".timeline-card", entry.target)?.setAttribute("aria-expanded", "true");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    const first = $(".timeline-item", list);
+    if (first) io.observe(first);
+  }
+
+  /** Fills the vertical "thread" SVG line in step with scroll progress
+      through the timeline section, using stroke-dasharray/offset. */
+  function initTimelineThread(){
+    const wrap = $("#timelineWrap");
+    const fill = $("#threadFill");
+    if (!wrap || !fill) return;
+    const length = 100; // matches the 0-100 viewBox unit used in markup
+    fill.style.strokeDasharray = `${length} ${length}`;
+
+    const onScroll = () => {
+      const rect = wrap.getBoundingClientRect();
+      const viewportH = window.innerHeight;
+      const total = rect.height;
+      // How far the user has scrolled through the timeline block, 0..1
+      let progress = (viewportH * 0.75 - rect.top) / total;
+      progress = Math.max(0, Math.min(1, progress));
+      fill.style.strokeDashoffset = String(length * (1 - progress));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", debounce(onScroll, 150));
+    onScroll();
+  }
+
+  /* ==============================================================
+     9. ARTISANS RENDER
+  =============================================================== */
+  function renderArtisans(){
+    const grid = $("#artisanGrid");
+    grid.innerHTML = ARTISANS.map(a => `
+      <article class="artisan-card">
+        <div class="artisan-photo">${a.art}</div>
+        <div class="artisan-body">
+          <h3>${a.name}</h3>
+          <div class="artisan-role">${a.role}</div>
+          <p class="artisan-quote">&ldquo;${a.quote}&rdquo;</p>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  /* ==============================================================
+     10. CART MODULE
+     State is persisted to localStorage so the basket survives a
+     page refresh. Shape: { [productId]: quantity }
+  =============================================================== */
+  const CART_KEY = "wairattan_cart_v1";
+
+  const Cart = {
+    state: {},
+
+    load(){
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        this.state = raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        console.warn("Cart: failed to read localStorage, starting empty.", e);
+        this.state = {};
+      }
+    },
+    save(){
+      try { localStorage.setItem(CART_KEY, JSON.stringify(this.state)); }
+      catch (e) { console.warn("Cart: failed to persist localStorage.", e); }
+    },
+    add(id, qty = 1){
+      this.state[id] = (this.state[id] || 0) + qty;
+      this.save();
+      renderAll();
+      toast("Added to your basket");
+    },
+    setQty(id, qty){
+      qty = Math.max(0, Math.min(99, Math.round(qty) || 0));
+      if (qty <= 0) { delete this.state[id]; }
+      else { this.state[id] = qty; }
+      this.save();
+      renderAll();
+    },
+    remove(id){
+      delete this.state[id];
+      this.save();
+      renderAll();
+      toast("Removed from basket", "success");
+    },
+    clear(){
+      this.state = {};
+      this.save();
+      renderAll();
+    },
+    lineItems(){
+      return Object.entries(this.state)
+        .map(([id, qty]) => ({ product: PRODUCTS.find(p => p.id === id), qty }))
+        .filter(li => li.product && li.qty > 0);
+    },
+    itemCount(){
+      return Object.values(this.state).reduce((sum, q) => sum + q, 0);
+    },
+    subtotal(){
+      return this.lineItems().reduce((sum, li) => sum + li.product.price * li.qty, 0);
+    },
+    shipping(){
+      const sub = this.subtotal();
+      if (sub === 0) return 0;
+      return sub >= CONFIG.FREE_SHIPPING_THRESHOLD ? 0 : CONFIG.SHIPPING_FLAT_RATE;
+    },
+    total(){
+      return this.subtotal() + this.shipping();
+    }
+  };
+
+  /* ---- Cart drawer open/close ---- */
+  function openCartDrawer(){
+    $("#cartDrawer").classList.add("open");
+    $("#cartOverlay").classList.add("open");
+    document.body.style.overflow = "hidden";
+    $("#cartDrawer").focus?.();
+  }
+  function closeCartDrawer(){
+    $("#cartDrawer").classList.remove("open");
+    $("#cartOverlay").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  /* ---- Render: badges, drawer contents, order summary ---- */
+  function renderCartBadges(){
+    const count = Cart.itemCount();
+    [$("#cartBadge"), $("#floatingCartBadge")].forEach(badge => {
+      if (!badge) return;
+      badge.textContent = String(count);
+      badge.hidden = count === 0;
+    });
+  }
+
+  function renderCartDrawer(){
+    const list = $("#cartItemsList");
+    const items = Cart.lineItems();
+    if (items.length === 0) {
+      list.innerHTML = `
+        <div class="cart-empty">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 12.4A2 2 0 0 0 9.36 18H18a2 2 0 0 0 2-1.6L21.5 8H6" stroke="currentColor" stroke-width="1.4"/></svg>
+          <p>Your basket is empty. The forest can wait — but not forever.</p>
+        </div>`;
+    } else {
+      list.innerHTML = items.map(({ product, qty }) => `
+        <div class="cart-item" data-id="${product.id}">
+          <div class="thumb">${product.art}</div>
+          <div>
+            <h4>${product.name}</h4>
+            <div class="line-price">${money(product.price)} × ${qty} = ${money(product.price * qty)}</div>
+            <div class="qty-row">
+              <div class="qty-control">
+                <button type="button" class="qty-dec" aria-label="Decrease quantity">−</button>
+                <input type="number" min="0" max="99" value="${qty}" aria-label="Quantity of ${product.name}">
+                <button type="button" class="qty-inc" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="remove-btn">Remove</button>
+        </div>
+      `).join("");
+    }
+    $("#drawerSubtotal").textContent = money(Cart.subtotal());
+  }
+
+  function renderOrderSummary(){
+    const list = $("#orderSummaryList");
+    const items = Cart.lineItems();
+    list.innerHTML = items.length === 0
+      ? `<p style="font-size:.9rem;color:var(--moss);">No items yet — add something from the shop.</p>`
+      : items.map(({ product, qty }) => `
+          <div class="order-summary-row">
+            <span>${product.name} × ${qty}</span>
+            <b>${money(product.price * qty)}</b>
+          </div>
+        `).join("");
+    $("#sumSubtotal").textContent = money(Cart.subtotal());
+    $("#sumShipping").textContent = Cart.shipping() === 0 ? "Free" : money(Cart.shipping());
+    $("#sumTotal").textContent = money(Cart.total());
+  }
+
+  /** Master re-render: call after any cart mutation. */
+  function renderAll(){
+    renderCartBadges();
+    renderCartDrawer();
+    renderOrderSummary();
+    updatePromptPayQr();
+  }
+
+  /* ---- Event delegation for qty controls & remove inside the drawer ---- */
+  function initCartDrawerEvents(){
+    $("#cartOpenBtn").addEventListener("click", openCartDrawer);
+    $("#floatingCartBtn").addEventListener("click", openCartDrawer);
+    $("#cartCloseBtn").addEventListener("click", closeCartDrawer);
+    $("#cartOverlay").addEventListener("click", closeCartDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && $("#cartDrawer").classList.contains("open")) closeCartDrawer();
+    });
+    $("#drawerCheckoutBtn").addEventListener("click", closeCartDrawer);
+
+    $("#cartItemsList").addEventListener("click", (e) => {
+      const row = e.target.closest(".cart-item");
+      if (!row) return;
+      const id = row.dataset.id;
+      if (e.target.closest(".qty-inc")) Cart.setQty(id, (Cart.state[id] || 0) + 1);
+      else if (e.target.closest(".qty-dec")) Cart.setQty(id, (Cart.state[id] || 0) - 1);
+      else if (e.target.closest(".remove-btn")) Cart.remove(id);
+    });
+    $("#cartItemsList").addEventListener("change", (e) => {
+      if (e.target.matches('input[type="number"]')) {
+        const row = e.target.closest(".cart-item");
+        Cart.setQty(row.dataset.id, parseInt(e.target.value, 10));
+      }
+    });
+  }
+
+  /* ==============================================================
+     11. PRODUCT CATALOG — render + filter + add-to-cart
+  =============================================================== */
+  function renderCatalogFilters(){
+    const cats = ["All", ...new Set(PRODUCTS.map(p => p.category))];
+    const filters = $("#catalogFilters");
+    filters.innerHTML = cats.map((cat, i) => `
+      <button type="button" class="filter-chip${i === 0 ? " active" : ""}" data-cat="${cat}" role="tab" aria-selected="${i === 0}">${cat}</button>
+    `).join("");
+    filters.addEventListener("click", (e) => {
+      const chip = e.target.closest(".filter-chip");
+      if (!chip) return;
+      selectFilterChip(chip);
+    });
+
+    // Arrow-key navigation between chips, matching native tablist behavior
+    filters.addEventListener("keydown", (e) => {
+      if (!["ArrowRight","ArrowLeft"].includes(e.key)) return;
+      const chips = $$(".filter-chip", filters);
+      const current = document.activeElement.closest(".filter-chip");
+      if (!current) return;
+      e.preventDefault();
+      const idx = chips.indexOf(current);
+      const nextIdx = e.key === "ArrowRight" ? (idx + 1) % chips.length : (idx - 1 + chips.length) % chips.length;
+      chips[nextIdx].focus();
+      selectFilterChip(chips[nextIdx]);
+    });
+  }
+
+  /** Mark a single filter chip active/selected and re-render the grid to match. */
+  function selectFilterChip(chip){
+    const filters = chip.closest("#catalogFilters");
+    $$(".filter-chip", filters).forEach(c => { c.classList.remove("active"); c.setAttribute("aria-selected","false"); c.tabIndex = -1; });
+    chip.classList.add("active");
+    chip.setAttribute("aria-selected","true");
+    chip.tabIndex = 0;
+    renderProductGrid(chip.dataset.cat);
+  }
+
+  function renderProductGrid(filterCat = "All"){
+    const grid = $("#productGrid");
+    const items = filterCat === "All" ? PRODUCTS : PRODUCTS.filter(p => p.category === filterCat);
+    grid.innerHTML = items.map(p => `
+      <article class="product-card" data-id="${p.id}">
+        <div class="product-media">
+          ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
+          ${p.art}
+        </div>
+        <div class="product-body">
+          <h3>${p.name}</h3>
+          <p class="product-desc">${p.desc}</p>
+          <div class="product-meta">
+            <div class="product-price">${money(p.price)}<br><small>${p.category}</small></div>
+          </div>
+          <div class="qty-row">
+            <div class="qty-control">
+              <button type="button" class="qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" min="1" max="99" value="1" aria-label="Quantity">
+              <button type="button" class="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm add-to-cart-btn" style="flex:1;">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+    // Reveal-on-scroll for freshly rendered cards
+    $$(".product-card", grid).forEach((card, i) => {
+      card.setAttribute("data-reveal", "scale");
+      card.style.setProperty("--stagger", i % 4);
+    });
+    initScrollReveal();
+  }
+
+  function initCatalogEvents(){
+    $("#productGrid").addEventListener("click", (e) => {
+      const card = e.target.closest(".product-card");
+      if (!card) return;
+      const id = card.dataset.id;
+      const qtyInput = $('input[type="number"]', card);
+      if (e.target.closest(".qty-inc")) qtyInput.value = Math.min(99, parseInt(qtyInput.value || "1", 10) + 1);
+      else if (e.target.closest(".qty-dec")) qtyInput.value = Math.max(1, parseInt(qtyInput.value || "1", 10) - 1);
+      else if (e.target.closest(".add-to-cart-btn")) {
+        Cart.add(id, Math.max(1, parseInt(qtyInput.value || "1", 10)));
+      }
+    });
+  }
+
+  /* ==============================================================
+     12. PROMPTPAY DYNAMIC QR
+     Builds a valid PromptPay EMV-QR payload (Tag 29 merchant info
+     with the "PromptPay" AID, Tag 54 for a fixed amount, CRC16 in
+     Tag 63) and renders it through a public QR-image endpoint so
+     we don't need to ship a QR-encoding library.
+  =============================================================== */
+
+  /** CRC-16/CCITT-FALSE, as required by the EMVCo QR spec. */
+  function crc16ccitt(str){
+    let crc = 0xFFFF;
+    for (let i = 0; i < str.length; i++) {
+      crc ^= str.charCodeAt(i) << 8;
+      for (let j = 0; j < 8; j++) {
+        crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+        crc &= 0xFFFF;
+      }
+    }
+    return crc.toString(16).toUpperCase().padStart(4, "0");
+  }
+
+  /** Wrap a value in an EMV "ID + Length + Value" TLV element. */
+  function tlv(id, value){
+    const len = String(value.length).padStart(2, "0");
+    return `${id}${len}${value}`;
+  }
+
+  /** Normalize a Thai PromptPay ID: 13-digit national ID, or a
+      mobile number reformatted to the "0066XXXXXXXXX" 13-digit form. */
+  function normalizePromptPayId(id){
+    const digits = id.replace(/\D/g, "");
+    if (digits.length === 13) return digits;               // national ID / e-Wallet ID
+    if (digits.length === 10 && digits.startsWith("0")) {
+      return "66" + digits.substring(1);                    // mobile -> country code form
+    }
+    return digits;
+  }
+
+  /** Build the full PromptPay payload string for a given amount (THB). */
+  function buildPromptPayPayload(amount){
+    const id = normalizePromptPayId(CONFIG.PROMPTPAY_ID);
+    const isMobile = id.length === 11; // 66 + 9 digits
+    const merchantAccountInfo =
+      tlv("00", "A000000677010111") +               // PromptPay AID
+      tlv(isMobile ? "01" : "02", id);               // 01 = mobile, 02 = national ID/e-wallet
+
+    let payload =
+      tlv("00", "01") +                              // Payload Format Indicator
+      tlv("01", amount > 0 ? "12" : "11") +          // 12 = dynamic (fixed amount), 11 = static
+      tlv("29", merchantAccountInfo) +                // Merchant Account Info (PromptPay)
+      tlv("53", "764");                               // Currency = THB (764)
+
+    if (amount > 0) {
+      payload += tlv("54", amount.toFixed(2));        // Transaction amount
+    }
+    payload += tlv("58", "TH");                       // Country code
+    payload += "6304";                                // CRC tag + length placeholder
+
+    const crc = crc16ccitt(payload);
+    return payload + crc;
+  }
+
+  /** Re-render the QR image + amount label whenever the cart total changes. */
+  function updatePromptPayQr(){
+    const amount = Cart.total();
+    const payload = buildPromptPayPayload(amount);
+    const encoded = encodeURIComponent(payload);
+    const img = $("#promptpayQr");
+    if (img) {
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=6&data=${encoded}`;
+    }
+    $("#qrAmountLabel").textContent = money(amount);
+    $("#qrIdLabel").textContent = formatDisplayId(CONFIG.PROMPTPAY_ID);
+  }
+  function formatDisplayId(id){
+    const d = id.replace(/\D/g, "");
+    if (d.length === 10) return `${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}`;
+    return id;
+  }
+
+  /* ==============================================================
+     13. FILE UPLOAD (payment slip) — preview + base64 for submit
+  =============================================================== */
+  let uploadedSlip = null; // { name, type, base64 }
+
+  function initSlipUpload(){
+    const input = $("#slipUpload");
+    const box = $("#uploadBox");
+    input.addEventListener("change", () => handleSlipFile(input.files?.[0]));
+
+    // Drag & drop niceties
+    ["dragover","dragenter"].forEach(evt => box.addEventListener(evt, (e) => {
+      e.preventDefault(); box.classList.add("drag");
+    }));
+    ["dragleave","drop"].forEach(evt => box.addEventListener(evt, (e) => {
+      e.preventDefault(); box.classList.remove("drag");
+    }));
+    box.addEventListener("drop", (e) => {
+      const file = e.dataTransfer.files?.[0];
+      if (file) handleSlipFile(file);
+    });
+  }
+
+  function handleSlipFile(file){
+    if (!file) return;
+    if (!file.type.startsWith("image/")) { toast("Please upload an image file.", "error"); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      uploadedSlip = { name: file.name, type: file.type, base64: reader.result };
+      $("#uploadPreviewImg").src = reader.result;
+      $("#uploadFilename").textContent = file.name;
+      $("#uploadPreview").hidden = false;
+      toast("Payment slip attached");
+    };
+    reader.onerror = () => toast("Couldn't read that file — please try again.", "error");
+    reader.readAsDataURL(file);
+  }
+
+  /* ==============================================================
+     14. FORM VALIDATION HELPERS
+  =============================================================== */
+  function setFieldError(fieldId, message){
+    const errEl = $(`#err-${fieldId}`);
+    if (errEl) errEl.textContent = message || "";
+    const input = $(`#${fieldId}`);
+    if (input) input.style.borderColor = message ? "#a4482f" : "";
+  }
+
+  function validateCheckoutForm(form){
+    let ok = true;
+    const name = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    const email = form.email.value.trim();
+    const address = form.address.value.trim();
+
+    setFieldError("custName", ""); setFieldError("custPhone",""); setFieldError("custEmail",""); setFieldError("custAddress","");
+
+    if (name.length < 2) { setFieldError("custName", "Please enter your full name."); ok = false; }
+    if (!isPhone(phone)) { setFieldError("custPhone", "Please enter a valid phone number."); ok = false; }
+    if (!isEmail(email)) { setFieldError("custEmail", "Please enter a valid email address."); ok = false; }
+    if (address.length < 8) { setFieldError("custAddress", "Please enter a complete shipping address."); ok = false; }
+    if (Cart.itemCount() === 0) { toast("Your basket is empty — add a product before checking out.", "error"); ok = false; }
+    return ok;
+  }
+
+  /** Wire up "clear the error as soon as the field looks valid again"
+      behavior for a given form, so people aren't stuck staring at a
+      stale error message after they've already fixed the problem. */
+  function initLiveErrorClearing(formId, fieldChecks){
+    const form = $(`#${formId}`);
+    if (!form) return;
+    Object.entries(fieldChecks).forEach(([fieldId, checkFn]) => {
+      const input = $(`#${fieldId}`);
+      if (!input) return;
+      input.addEventListener("input", () => {
+        if (checkFn(input.value)) setFieldError(fieldId, "");
+      });
+    });
+  }
+
+  function validateQuestionForm(form){
+    let ok = true;
+    setFieldError("qName",""); setFieldError("qEmail",""); setFieldError("qMessage","");
+    if (form.name.value.trim().length < 2) { setFieldError("qName", "Please enter your name."); ok = false; }
+    if (!isEmail(form.email.value.trim())) { setFieldError("qEmail", "Please enter a valid email address."); ok = false; }
+    if (form.message.value.trim().length < 5) { setFieldError("qMessage", "Please write a short message."); ok = false; }
+    return ok;
+  }
+
+  /* ==============================================================
+     15. GOOGLE APPS SCRIPT INTEGRATION
+     Both forms below POST JSON to the same Apps Script Web App
+     URL (CONFIG.GOOGLE_SCRIPT_URL). On the Google side, a doPost()
+     function reads e.postData.contents, JSON.parses it, and
+     appends a row to a Sheet whose name matches payload.sheet
+     ("Orders", "Questions", or "Newsletter").
+
+     ---- One-time setup, step by step ----
+     1. Create a Google Sheet with three tabs named exactly
+        "Orders", "Questions", and "Newsletter" (headers optional —
+        the script below appends a JSON blob column regardless).
+     2. Open Extensions → Apps Script from that Sheet.
+     3. Paste the doPost() function shown below and Save.
+     4. Deploy → New deployment → type "Web app".
+        - Execute as: Me
+        - Who has access: Anyone
+     5. Copy the generated /exec URL into CONFIG.GOOGLE_SCRIPT_URL
+        above. Until you do, the app runs in a safe "demo mode"
+        that logs payloads to the console instead of posting them.
+
+     ---- Example Apps Script doPost() ----
+     function doPost(e) {
+       const data = JSON.parse(e.postData.contents);
+       const ss = SpreadsheetApp.getActiveSpreadsheet();
+       const sheet = ss.getSheetByName(data.sheet) || ss.insertSheet(data.sheet);
+       // Flatten a few common fields into columns, then dump the
+       // full payload as JSON in a trailing column for completeness.
+       sheet.appendRow([
+         new Date(),
+         data.customer ? data.customer.name : (data.name || ""),
+         data.customer ? data.customer.email : (data.email || ""),
+         data.total || "",
+         JSON.stringify(data)
+       ]);
+       return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+         .setMimeType(ContentService.MimeType.JSON);
+     }
+
+     ---- Why "no-cors" ----
+     Apps Script Web Apps commonly reject cross-origin reads of the
+     response body from a plain static front end, so we send with
+     mode: "no-cors" and treat the fetch call resolving (rather
+     than throwing) as success. This is the standard pattern for
+     posting browser data into a Sheet without a backend server.
+  =============================================================== */
+  async function sendToGoogleSheet(payload){
+    // Skip the network call entirely if the placeholder URL was never replaced,
+    // so the demo still works end-to-end without a real deployment.
+    if (CONFIG.GOOGLE_SCRIPT_URL.includes("REPLACE_WITH_YOUR_DEPLOYMENT_ID")) {
+      console.info("[Wai Rattan] Demo mode — would POST to Google Sheets:", payload);
+      return { demo: true };
+    }
+    await fetch(CONFIG.GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    return { demo: false };
+  }
+
+  /* ==============================================================
+     16. CHECKOUT FORM SUBMIT
+  =============================================================== */
+  function initCheckoutForm(){
+    const form = $("#checkoutForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!validateCheckoutForm(form)) { toast("Please fix the highlighted fields.", "error"); return; }
+
+      const btn = $("#submitOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting…";
+
+      const payload = {
+        sheet: "Orders",
+        timestamp: new Date().toISOString(),
+        customer: {
+          name: form.name.value.trim(),
+          phone: form.phone.value.trim(),
+          email: form.email.value.trim(),
+          address: form.address.value.trim(),
+          note: form.note.value.trim()
+        },
+        items: Cart.lineItems().map(li => ({ id: li.product.id, name: li.product.name, price: li.product.price, qty: li.qty })),
+        subtotal: Cart.subtotal(),
+        shipping: Cart.shipping(),
+        total: Cart.total(),
+        paymentSlip: uploadedSlip ? { filename: uploadedSlip.name, base64: uploadedSlip.base64 } : null
+      };
+
+      try {
+        await sendToGoogleSheet(payload);
+        toast("Order submitted! We'll confirm shortly. 🌿");
+        form.reset();
+        uploadedSlip = null;
+        $("#uploadPreview").hidden = true;
+        Cart.clear();
+      } catch (err) {
+        console.error(err);
+        toast("Something went wrong sending your order. Please try again.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirm Order & Submit";
+      }
+    });
+  }
+
+  /* ==============================================================
+     17. QUESTION FORM SUBMIT
+  =============================================================== */
+  function initQuestionForm(){
+    const form = $("#questionForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!validateQuestionForm(form)) { toast("Please fix the highlighted fields.", "error"); return; }
+
+      const btn = $("#submitQuestionBtn");
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+
+      const payload = {
+        sheet: "Questions",
+        timestamp: new Date().toISOString(),
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        topic: form.topic.value,
+        message: form.message.value.trim()
+      };
+
+      try {
+        await sendToGoogleSheet(payload);
+        toast("Question sent — we'll reply by email soon.");
+        form.reset();
+      } catch (err) {
+        console.error(err);
+        toast("Couldn't send your question. Please try again.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Question";
+      }
+    });
+  }
+
+  /* ==============================================================
+     18. NEWSLETTER (footer) — lightweight, same Sheets pipeline
+  =============================================================== */
+  function initNewsletter(){
+    const form = $("#newsletterForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("#newsletterEmail").value.trim();
+      if (!isEmail(email)) { toast("Please enter a valid email.", "error"); return; }
+      try {
+        await sendToGoogleSheet({ sheet: "Newsletter", timestamp: new Date().toISOString(), email });
+        toast("You're on the list — welcome to the weave!");
+        form.reset();
+      } catch (err) {
+        toast("Couldn't subscribe right now. Please try again.", "error");
+      }
+    });
+  }
+
+  /* ==============================================================
+     19. SMOOTH SCROLL FOR ANCHOR LINKS (native scroll-behavior is
+     set in CSS, but we still intercept clicks to also close any
+     open drawers/menus first, keeping the UI tidy.)
+  =============================================================== */
+  function initAnchorLinks(){
+    $$('a[href^="#"]').forEach(a => {
+      a.addEventListener("click", (e) => {
+        const id = a.getAttribute("href");
+        if (id.length <= 1) return;
+        const target = $(id);
+        if (!target) return;
+        e.preventDefault();
+        closeCartDrawer();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.pushState(null, "", id);
+      });
+    });
+  }
+
+  /* ==============================================================
+     20. BOOTSTRAP
+     Runs once the DOM is parsed. Order matters: render data-driven
+     sections first, then wire up interactivity and animation.
+  =============================================================== */
+  function bootstrap(){
+    $("#footerYear").textContent = new Date().getFullYear();
+
+    // Data-driven sections
+    renderTimeline();
+    renderArtisans();
+    renderCatalogFilters();
+    renderProductGrid("All");
+
+    // Cart
+    Cart.load();
+    renderAll();
+    initCartDrawerEvents();
+    initCatalogEvents();
+
+    // Forms & payment
+    initSlipUpload();
+    initCheckoutForm();
+    initQuestionForm();
+    initNewsletter();
+    initLiveErrorClearing("checkoutForm", {
+      custName: (v) => v.trim().length >= 2,
+      custPhone: (v) => isPhone(v),
+      custEmail: (v) => isEmail(v),
+      custAddress: (v) => v.trim().length >= 8
+    });
+    initLiveErrorClearing("questionForm", {
+      qName: (v) => v.trim().length >= 2,
+      qEmail: (v) => isEmail(v),
+      qMessage: (v) => v.trim().length >= 5
+    });
+
+    // Chrome & motion
+    initHeader();
+    initAnchorLinks();
+    initParallax();
+    initTimelineThread();
+    initScrollReveal();
+    initCounters();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootstrap);
+  } else {
+    bootstrap();
+  }
+
+})();
+</script>
+</body>
+</html>
